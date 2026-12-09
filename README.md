@@ -2,7 +2,7 @@
 
 ## GitHub Status Watch
 
-Get menu bar updates and notifications for GitHub service issues. The formula builds the app from source and requires macOS 13 or later and a Swift 5.9 or newer toolchain.
+Get menu bar updates and notifications for GitHub service issues. Homebrew installs a prebuilt package for Intel and Apple Silicon Macs running macOS 13 or later.
 
 ```sh
 brew install 8ae/tap/github-status-watch
