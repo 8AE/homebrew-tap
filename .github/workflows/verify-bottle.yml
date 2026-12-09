@@ -1,0 +1,40 @@
+name: Verify prebuilt Homebrew install
+on:
+  push:
+    branches: [verify-github-status-watch-bottle]
+permissions:
+  contents: read
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-26, macos-26-intel]
+    runs-on: ${{ matrix.runner }}
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+    steps:
+      - name: Install the package and verify it was poured
+        run: |
+          sw_vers
+          uname -m
+          brew tap 8ae/tap
+          tap_path="$(brew --repo 8ae/tap)"
+          git -C "$tap_path" fetch origin "$GITHUB_SHA"
+          git -C "$tap_path" checkout --detach FETCH_HEAD
+          brew install 8ae/tap/github-status-watch
+          package="$(brew --prefix github-status-watch)"
+          /usr/bin/python3 -c 'import json, sys; assert json.load(open(sys.argv[1]))["poured_from_bottle"]' "$package/INSTALL_RECEIPT.json"
+          brew test 8ae/tap/github-status-watch
+          test -x "$(brew --prefix)/bin/github-status-watch"
+      - name: Launch the app
+        run: |
+          github-status-watch
+          for attempt in {1..10}; do
+            if /usr/bin/pgrep -x GHStatusWatch; then
+              exit 0
+            fi
+            sleep 1
+          done
+          exit 1
