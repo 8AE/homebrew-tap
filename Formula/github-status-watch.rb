@@ -1,13 +1,12 @@
 class GithubStatusWatch < Formula
   desc "Menu bar app that reports GitHub service status"
   homepage "https://github.com/8AE/github-status-watch"
-  url "https://github.com/8AE/github-status-watch/releases/download/v1.0.0/github-status-watch-1.0.0.tar.gz"
-  sha256 "c64a765e393328da30b3b0fafb9f1ecb7902068061fa08e50a19b9c8db5d9f42"
+  url "https://github.com/8AE/github-status-watch/releases/download/v1.1.0/github-status-watch-1.1.0.tar.gz"
+  sha256 "a2388504b3796f7a8cd4813a4b53a636c96b16187643f619f09aa6427d8713e3"
 
   bottle do
-    root_url "https://github.com/8AE/github-status-watch/releases/download/v1.0.0"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, all: "f9400cd1655729eb32533b9c1b5e885a6c6d3c446eb17ffcb52fee9f5df14542"
+    root_url "https://github.com/8AE/github-status-watch/releases/download/v1.1.0"
+    sha256 cellar: :any_skip_relocation, all: "3ce1a7f6bf33cc61d3ddea18337c5dd5a3210c0839d073a663cb845586ec0d83"
   end
 
   depends_on macos: :ventura
