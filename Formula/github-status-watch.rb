@@ -8,6 +8,8 @@ class GithubStatusWatch < Formula
   uses_from_macos "swift" => :build
 
   def install
+    # Homebrew already sandboxes the build. macOS cannot nest SwiftPM's sandbox.
+    inreplace "script/build_and_run.sh", "swift build --configuration", "swift build --disable-sandbox --configuration"
     system "./script/build_and_run.sh", "--package"
     libexec.install "dist/GitHub Status Watch.app"
     (bin/"github-status-watch").write <<~SH
